@@ -1,0 +1,132 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.card.vis { opacity: 1; transform: translateY(0); }
+.card.vis:hover { transform: translateY(-3px); }
+.card.cardNew { border-left: 3px solid var(--acc, var(--violet)); }
+
+.newBadge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: var(--acc, var(--violet));
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.emoji {
+  font-size: 1.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cardTag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.desc {
+  font-size: 0.885rem;
+  color: var(--text2);
+  line-height: 1.72;
+}
+
+.features { flex: 1; }
+.featLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 9px;
+}
+.features ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.featItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.855rem;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.featDot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+
+.githubBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  color: var(--text2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+.githubBtn:hover {
+  border-color: var(--violet);
+  color: var(--violet2);
+  background: var(--violet-glow);
+}
+
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .card { padding: 18px; } }

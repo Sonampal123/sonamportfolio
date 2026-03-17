@@ -1,0 +1,128 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.wrap.vis { opacity: 1; transform: none; }
+
+/* LEFT */
+.openBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 28px;
+}
+.openDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.12;
+  margin-bottom: 20px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.headingAccent {
+  color: var(--violet2);
+  display: block;
+  margin-top: 2px;
+}
+
+.subtext {
+  font-size: 0.95rem;
+  color: var(--text2);
+  line-height: 1.78;
+  max-width: 380px;
+  margin-bottom: 32px;
+}
+
+.btnRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* RIGHT — Contact cards */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  text-decoration: none;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+.contactCard:hover { transform: translateX(4px); }
+
+.cardIcon {
+  width: 42px; height: 42px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--violet2);
+  flex-shrink: 0;
+}
+
+.cardLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 3px;
+}
+.cardValue {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.arrow {
+  margin-left: auto;
+  color: var(--text3);
+  font-size: 1rem;
+  transition: color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.contactCard:hover .arrow {
+  color: var(--violet2);
+  transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; gap: 48px; }
+  .heading { font-size: 2.4rem; }
+}
+@media (max-width: 480px) {
+  .heading { font-size: 2rem; }
+}
